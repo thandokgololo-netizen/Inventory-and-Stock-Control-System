@@ -1,33 +1,36 @@
-# [Project Name]
+# [Inventory-and-Stock-Control-System]
 
-[One or two sentences: what the system does and who it is for.]
+[One or two sentences: This system helps businesses to keep track of their stock orders.]
 
-**Learner:** [Full name] · **Student number:** [number] · **Supervisor:** [name]
+**Learner:** [MOHAU THANDO KGOLOLO] · **Student number:** [0502280223087] · **Supervisor:** [MR JEFFERY]
 
 ## Problem
 
 [Two or three sentences describing the problem the system solves.]
+ It helps the business to be able to receive stock 
+ It helps to manage low-stock alerts
+ It also helps with dashboards and keep reports
 
 ## Features
 
-- [Feature 1]
-- [Feature 2]
-- [Feature 3]
+- Add, edit, and delete products  
+- Sell stock
+- Login and user roles
 
 ## User Roles
 
 | Role | What they can do |
 | --- | --- |
-| [Role 1] | [Permissions] |
-| [Role 2] | [Permissions] |
+| Admin | Can do everything|
+|Staff | Can add stock, sell stock , and view products |
 
 ## Tech Stack
 
 | Part | Technology |
 | --- | --- |
-| Language | Python [version] |
-| Framework | Django [version] |
-| Database | [SQLite / MySQL / PostgreSQL] |
+| Language | Python 3.12 |
+| Framework | Django 5 |
+| Database | SQLite |
 | Frontend | [Django templates and Bootstrap / React] |
 | Testing | Django test framework |
 
@@ -35,7 +38,7 @@
 
 ### Requirements
 
-- Python [version]
+- Python 3.12
 - Git
 - [MySQL / PostgreSQL, if used]
 - [Node.js, if the project has a React frontend]
@@ -43,8 +46,8 @@
 ### Installation
 
 ```bash
-git clone https://github.com/[username]/[repository].git
-cd [repository]
+git clone https://github.com/KgololoThando/Inventory-and-Stock-System.git
+cd Inventory-and-Stock-Control-System
 python -m venv venv
 # Windows
 venv\Scripts\activate
@@ -73,7 +76,7 @@ cp .env.example .env
 ```bash
 python manage.py migrate
 python manage.py createsuperuser
-python manage.py loaddata [demo_data.json]   # if provided
+python manage.py loaddata demo_data.json  # if provided
 ```
 
 ### Run the application
@@ -106,4 +109,4 @@ Demo accounts are created by the demo data. Ask your supervisor for the login de
 
 ## Screenshots
 
-[Add screenshots of the main pages here.]
+Screenshots will be added here.
