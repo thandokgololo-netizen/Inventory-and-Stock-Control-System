@@ -2,8 +2,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import CategoryForm
-from .models import Category
+from .forms import CategoryForm, ProductForm
+from .models import Category, Product
 
 @login_required
 def category_list(request):
@@ -52,4 +52,53 @@ def category_delete(request, pk):
         return redirect('category_list')
     return render(request, 'inventory/category_confirm_delete.html', {
         'category': category,
+    })
+
+@login_required
+def product_list(request):
+    products = Product.objects.select_related('category').all()
+    return render(request, 'inventory/product_list.html', {
+        'products': products,
+    })
+
+@login_required
+def product_create(request):
+    if request.method == 'POST':
+        form = ProductForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Product created.')
+            return redirect('product_list')
+    else:
+        form = ProductForm()
+    return render(request, 'inventory/product_form.html', {
+        'form': form,
+        'title': 'Add Product',
+    })
+
+@login_required
+def product_update(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    if request.method == 'POST':
+        form = ProductForm(request.POST, instance=product)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Product updated.')
+            return redirect('product_list')
+    else:
+        form = ProductForm(instance=product)
+    return render(request, 'inventory/product_form.html', {
+        'form': form,
+        'title': 'Edit Product',
+    })
+
+@login_required
+def product_delete(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    if request.method == 'POST':
+        product.delete()
+        messages.success(request, 'Product deleted.')
+        return redirect('product_list')
+    return render(request, 'inventory/product_confirm_delete.html', {
+        'product': product,
     })
