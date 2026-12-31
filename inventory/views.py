@@ -3,8 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Q
 
-from .forms import CategoryForm, ProductForm
-from .models import Category, Product
+from .forms import CategoryForm, ProductForm, SupplierForm
+from .models import Category, Product , Supplier
 
 @login_required
 def category_list(request):
@@ -109,4 +109,65 @@ def product_delete(request, pk):
         return redirect('product_list')
     return render(request, 'inventory/product_confirm_delete.html', {
         'product': product,
+    })
+
+@login_required
+def supplier_list(request):
+    suppliers = Supplier.objects.all()
+    search_query = request.GET.get('q', '').strip()
+
+
+    if search_query:
+        suppliers = suppliers.filter(name__icontains=search_query)
+
+    return render(request, 'inventory/supplier_list.html', {
+        'suppliers': suppliers,
+        'search_query': search_query,
+    })
+
+@login_required
+def supplier_create(request):
+    if request.method == 'POST':
+        form = SupplierForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Supplier created.')
+            return redirect('supplier_list')
+    else:
+        form = SupplierForm()
+
+    return render(request, 'inventory/supplier_form.html', {
+        'form': form,
+        'title': 'Add Supplier',
+    })
+
+@login_required
+def supplier_update(request, pk):
+    supplier = get_object_or_404(Supplier, pk=pk)
+
+    if request.method == 'POST':
+        form = SupplierForm(request.POST, instance=supplier)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Supplier updated.')
+            return redirect('supplier_list')
+    else:
+        form = SupplierForm(instance=supplier)
+
+    return render(request, 'inventory/supplier_form.html', {
+        'form': form,
+        'title': 'Edit Supplier',
+    })
+
+@login_required
+def supplier_delete(request, pk):
+    supplier = get_object_or_404(Supplier, pk=pk)
+
+    if request.method == 'POST':
+        supplier.delete()
+        messages.success(request, 'Supplier deleted.')
+        return redirect('supplier_list')
+
+    return render(request, 'inventory/supplier_confirm_delete.html', {
+        'supplier': supplier,
     })

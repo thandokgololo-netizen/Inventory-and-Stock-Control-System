@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Category, Product
+from .models import Category, Product, Supplier
 
 class CategoryForm(forms.ModelForm):
     class Meta:
@@ -19,3 +19,14 @@ class ProductForm(forms.ModelForm):
             'stock_quantity',
             'reorder_level',
         ]
+
+class SupplierForm(forms.ModelForm):
+    class Meta:
+        model = Supplier
+        fields = [
+            'name',
+            'contact_person',
+            'phone',
+            'email',
+            'address',
+        ]     

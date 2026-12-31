@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Suppliers</h1>
+
+<p><a href="{% url 'supplier_create' %}">Add Supplier</a></p>
+
+<form method="get">
+    <input type="text" name="q" value="{{ search_query }}" placeholder="Search suppliers...">
+    <button type="submit">Search</button>
+    <a href="{% url 'supplier_list' %}">Clear</a>
+</form>
+
+{% if suppliers %}
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Contact Person</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for supplier in suppliers %}
+        <tr>
+            <td>{{ supplier.name }}</td>
+            <td>{{ supplier.contact_person }}</td>
+            <td>{{ supplier.phone }}</td>
+            <td>{{ supplier.email }}</td>
+            <td>
+                <a href="{% url 'supplier_update' supplier.pk %}">Edit</a>
+                <a href="{% url 'supplier_delete' supplier.pk %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No suppliers yet.</p>
+{% endif %}
+{% endblock %}
