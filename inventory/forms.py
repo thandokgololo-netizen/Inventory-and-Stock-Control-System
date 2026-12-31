@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Category, Product, Supplier
+from .models import Category, Product, Supplier , Purchase
 
 class CategoryForm(forms.ModelForm):
     class Meta:
@@ -29,4 +29,11 @@ class SupplierForm(forms.ModelForm):
             'phone',
             'email',
             'address',
-        ]     
+        ]
+
+
+class PurchaseForm(forms.ModelForm):
+    class Meta:
+        model = Purchase
+        fields = ['supplier', 'product', 'quantity', 'unit_cost', 'purchase_date', 'notes']
+        widgets = {'purchase_date': forms.DateInput(attrs={'type': 'date'})}    

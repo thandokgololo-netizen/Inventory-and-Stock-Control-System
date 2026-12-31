@@ -50,3 +50,25 @@ class Supplier(models.Model):
 
     def __str__(self):
         return self.name 
+
+class Purchase(models.Model):
+    supplier = models.ForeignKey(Supplier, on_delete=models.PROTECT, related_name='purchases')
+    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name='purchases')
+    quantity = models.PositiveIntegerField()
+    unit_cost = models.DecimalField(max_digits=10, decimal_places=2)
+    purchase_date = models.DateField()
+    received = models.BooleanField(default=False)
+    received_at = models.DateTimeField(null=True, blank=True)
+    notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-purchase_date', '-created_at']
+
+    @property
+    def total_cost(self):
+        return self.quantity * self.unit_cost
+
+    def __str__(self):
+        return f"{self.product.name} x {self.quantity} from {self.supplier.name}"      

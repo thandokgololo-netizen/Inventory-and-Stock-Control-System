@@ -15,4 +15,8 @@ urlpatterns = [
     path('suppliers/add/', views.supplier_create, name='supplier_create'),
     path('suppliers/<int:pk>/edit/', views.supplier_update, name='supplier_update'),
     path('suppliers/<int:pk>/delete/', views.supplier_delete, name='supplier_delete'),
+    path('purchases/', views.purchase_list, name='purchase_list'),
+    path('purchases/add/', views.purchase_create, name='purchase_create'),
+    path('purchases/<int:pk>/edit/', views.purchase_update, name='purchase_update'),
+    path('purchases/<int:pk>/delete/', views.purchase_delete, name='purchase_delete'),
 ]

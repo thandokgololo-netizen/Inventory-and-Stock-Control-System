@@ -3,8 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Q
 
-from .forms import CategoryForm, ProductForm, SupplierForm
-from .models import Category, Product , Supplier
+from .forms import CategoryForm, ProductForm, SupplierForm, PurchaseForm
+from .models import Category, Product, Supplier, Purchase
 
 @login_required
 def category_list(request):
@@ -171,3 +171,43 @@ def supplier_delete(request, pk):
     return render(request, 'inventory/supplier_confirm_delete.html', {
         'supplier': supplier,
     })
+
+
+@login_required
+def purchase_list(request):
+    purchases = Purchase.objects.select_related('supplier', 'product').all()
+    return render(request, 'inventory/purchase_list.html', {'purchases': purchases})
+
+@login_required
+def purchase_create(request):
+    if request.method == 'POST':
+        form = PurchaseForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Purchase created.')
+            return redirect('purchase_list')
+    else:
+        form = PurchaseForm()
+    return render(request, 'inventory/purchase_form.html', {'form': form, 'title': 'Add Purchase'})
+
+@login_required
+def purchase_update(request, pk):
+    purchase = get_object_or_404(Purchase, pk=pk)
+    if request.method == 'POST':
+        form = PurchaseForm(request.POST, instance=purchase)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Purchase updated.')
+            return redirect('purchase_list')
+    else:
+        form = PurchaseForm(instance=purchase)
+    return render(request, 'inventory/purchase_form.html', {'form': form, 'title': 'Edit Purchase'})
+
+@login_required
+def purchase_delete(request, pk):
+    purchase = get_object_or_404(Purchase, pk=pk)
+    if request.method == 'POST':
+        purchase.delete()
+        messages.success(request, 'Purchase deleted.')
+        return redirect('purchase_list')
+    return render(request, 'inventory/purchase_confirm_delete.html', {'purchase': purchase})
