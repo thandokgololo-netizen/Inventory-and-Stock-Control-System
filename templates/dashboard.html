@@ -4,6 +4,7 @@
 <h1>Dashboard</h1>
 <p>Welcome, {{ user.username }}.</p>
 <p>Role: {{ user.profile.get_role_display }}</p>
+<p><a href="{% url 'category_list' %}">Product Categories</a></p>
 
 <form method="post" action="{% url 'logout' %}">
     {% csrf_token %}

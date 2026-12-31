@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Products</h1>
+
+<p><a href="{% url 'product_create' %}">Add Product</a></p>
+
+{% if products %}
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Barcode</th>
+            <th>Selling Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category.name }}</td>
+            <td>{{ product.barcode }}</td>
+            <td>R{{ product.selling_price }}</td>
+            <td>{{ product.stock_quantity }}</td>
+            <td>
+                {% if product.is_low_stock %}
+                Low Stock
+                {% else %}
+                In Stock
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'product_update' product.pk %}">Edit</a>
+                <a href="{% url 'product_delete' product.pk %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No products yet.</p>
+{% endif %}
+{% endblock %}
