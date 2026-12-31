@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.db.models import Q
 
 from .forms import CategoryForm, ProductForm
 from .models import Category, Product
@@ -53,13 +54,20 @@ def category_delete(request, pk):
     return render(request, 'inventory/category_confirm_delete.html', {
         'category': category,
     })
-
 @login_required
 def product_list(request):
+    query = request.GET.get('q', '').strip()
     products = Product.objects.select_related('category').all()
+    if query:
+        products = products.filter(
+            Q(name__icontains=query) |
+            Q(category__name__icontains=query)
+        )
     return render(request, 'inventory/product_list.html', {
         'products': products,
+        'query': query,
     })
+
 
 @login_required
 def product_create(request):
