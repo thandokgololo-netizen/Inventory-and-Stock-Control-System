@@ -4,6 +4,11 @@
 <h1>Products</h1>
 
 <p><a href="{% url 'product_create' %}">Add Product</a></p>
+<form method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search products or categories...">
+    <button type="submit">Search</button>
+    <a href="{% url 'product_list' %}">Clear</a>
+</form>
 
 {% if products %}
 <table>
