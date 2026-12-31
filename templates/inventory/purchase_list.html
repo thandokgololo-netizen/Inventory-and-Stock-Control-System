@@ -11,7 +11,7 @@
 <td>{{ purchase.purchase_date }}</td><td>{{ purchase.supplier.name }}</td><td>{{ purchase.product.name }}</td>
 <td>{{ purchase.quantity }}</td><td>{{ purchase.unit_cost }}</td><td>{{ purchase.total_cost }}</td>
 <td>{% if purchase.received %}Yes{% else %}No{% endif %}</td>
-<td><a href="{% url 'purchase_update' purchase.pk %}">Edit</a> <a href="{% url 'purchase_delete' purchase.pk %}">Delete</a></td>
+<td>{% if not purchase.received %}<a href="{% url 'purchase_receive' purchase.pk %}">Receive</a> {% endif %}<a href="{% url 'purchase_update' purchase.pk %}">Edit</a> <a href="{% url 'purchase_delete' purchase.pk %}">Delete</a></td>
 </tr>
 {% endfor %}
 </tbody></table>

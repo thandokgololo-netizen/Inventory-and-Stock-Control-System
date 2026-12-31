@@ -19,4 +19,5 @@ urlpatterns = [
     path('purchases/add/', views.purchase_create, name='purchase_create'),
     path('purchases/<int:pk>/edit/', views.purchase_update, name='purchase_update'),
     path('purchases/<int:pk>/delete/', views.purchase_delete, name='purchase_delete'),
+    path('purchases/<int:pk>/receive/', views.purchase_receive, name='purchase_receive'),
 ]

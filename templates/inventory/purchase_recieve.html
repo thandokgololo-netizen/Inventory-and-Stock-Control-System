@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Receive Purchase</h1>
+<p>Receive {{ purchase.quantity }} x {{ purchase.product.name }} from {{ purchase.supplier.name }} into stock?</p>
+<p>Current stock: {{ purchase.product.stock_quantity }}</p>
+<form method="post">{% csrf_token %}<button type="submit">Yes, receive into stock</button></form>
+<p><a href="{% url 'purchase_list' %}">Cancel</a></p>
+{% endblock %}

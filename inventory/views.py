@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Q
+from django.utils import timezone
 
 from .forms import CategoryForm, ProductForm, SupplierForm, PurchaseForm
 from .models import Category, Product, Supplier, Purchase
@@ -211,3 +212,22 @@ def purchase_delete(request, pk):
         messages.success(request, 'Purchase deleted.')
         return redirect('purchase_list')
     return render(request, 'inventory/purchase_confirm_delete.html', {'purchase': purchase})
+
+
+@login_required
+def purchase_receive(request, pk):
+    purchase = get_object_or_404(Purchase, pk=pk)
+    if purchase.received:
+        messages.warning(request, 'This purchase has already been received.')
+        return redirect('purchase_list')
+    if request.method == 'POST':
+        product = purchase.product
+        product.stock_quantity += purchase.quantity
+        product.cost_price = purchase.unit_cost
+        product.save()
+        purchase.received = True
+        purchase.received_at = timezone.now()
+        purchase.save()
+        messages.success(request, f'Received {purchase.quantity} x {product.name} into stock.')
+        return redirect('purchase_list')
+    return render(request, 'inventory/purchase_receive.html', {'purchase': purchase})
