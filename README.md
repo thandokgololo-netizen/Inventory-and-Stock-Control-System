@@ -55,3 +55,60 @@ cd Inventory-and-Stock-System
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
+
+
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/ in your browser and log in with the superuser account.
+
+Sample data used during development: category **Snacks**, product **Simba**, supplier **Soweto Wholesale**.
+
+## Running the Tests
+
+```powershell
+python manage.py test inventory
+```
+
+Result: 8 tests, OK. See TEST_PLAN.md for the full test plan.
+
+## User Guide
+
+1. **Dashboard:** shows total products, total stock, low-stock items, and recent movements.
+2. **Products:** add, edit, or delete products. Set a reorder level for low-stock warnings.
+3. **Categories / Suppliers:** maintain the lists used when adding products and purchases.
+4. **Purchases:** record stock bought from a supplier. Stock only increases when the purchase is received.
+5. **Stock Movements:** record stock in (deliveries) and stock out (sales). Stock cannot go below zero.
+6. **Reports:** view stock totals, low-stock list, and movement summary. Click **Download PDF Report** to export.
+
+## Backup
+
+The database is the `db.sqlite3` file in the project folder. To back up, stop the server and copy `db.sqlite3` to a safe location with the date in the filename, for example `db-backup-2027-01-01.sqlite3`. To restore, replace `db.sqlite3` with the backup copy.
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Products
+![Products](screenshots/products.png)
+
+### Categories
+![Categories](screenshots/categories.png)
+
+### Suppliers
+![Suppliers](screenshots/suppliers.png)
+
+### Purchases
+![Purchases](screenshots/purchases.png)
+
+### Stock Movements
+![Stock Movements](screenshots/stock.png)
+
+### Reports
+![Reports](screenshots/reports.png)
+
+### PDF Report
+![PDF Report](screenshots/pdf-report.png)
