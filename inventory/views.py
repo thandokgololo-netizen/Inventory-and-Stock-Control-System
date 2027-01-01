@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Q
 from django.utils import timezone
+from django.db.models import Sum, Count
 
 from .forms import CategoryForm, ProductForm, SupplierForm, PurchaseForm ,StockMovementForm
 from .models import Category, Product, Supplier, Purchase , StockMovement
@@ -271,4 +272,13 @@ def dashboard(request):
         'recent_movements': StockMovement.objects.select_related('product')[:5],
     }
     return render(request, 'inventory/dashboard.html', context) 
-    
+
+
+def reports(request):
+    context = {
+        'total_stock_units': Product.objects.aggregate(total=Sum('stock_quantity'))['total'] or 0,
+        'low_stock_products': Product.objects.filter(stock_quantity__lte=5),
+        'movement_summary': StockMovement.objects.values('movement_type').annotate(total=Count('id')),
+        'products': Product.objects.select_related('category').all(),
+    }
+    return render(request, 'inventory/reports.html', context)

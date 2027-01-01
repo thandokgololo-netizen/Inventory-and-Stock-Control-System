@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Reports</h1>
+<p>Total Stock Units: {{ total_stock_units }}</p>
+
+<h2>Stock by Product</h2>
+<table>
+<thead><tr><th>Product</th><th>Category</th><th>Stock</th></tr></thead>
+<tbody>
+{% for product in products %}
+<tr><td>{{ product.name }}</td><td>{{ product.category }}</td><td>{{ product.stock_quantity }}</td></tr>
+{% endfor %}
+</tbody></table>
+
+<h2>Low Stock Report</h2>
+{% if low_stock_products %}
+<ul>
+{% for product in low_stock_products %}
+<li>{{ product.name }} - {{ product.stock_quantity }} left</li>
+{% endfor %}
+</ul>
+{% else %}<p>No low stock products.</p>{% endif %}
+
+<h2>Movement Summary</h2>
+<ul>
+{% for item in movement_summary %}
+<li>{{ item.movement_type }}: {{ item.total }}</li>
+{% endfor %}
+</ul>
+{% endblock %}
