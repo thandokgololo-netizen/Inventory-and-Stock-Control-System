@@ -24,4 +24,5 @@ urlpatterns = [
     path('stock/add/', views.stock_movement_create, name='stock_movement_create'),
     path('', views.dashboard, name='dashboard'),
     path('reports/', views.reports, name='reports'),
+    path('reports/pdf/', views.reports_pdf, name='reports_pdf'),
 ]

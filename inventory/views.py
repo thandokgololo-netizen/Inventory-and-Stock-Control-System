@@ -4,6 +4,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Q
 from django.utils import timezone
 from django.db.models import Sum, Count
+from django.http import HttpResponse
+from reportlab.pdfgen import canvas
 
 from .forms import CategoryForm, ProductForm, SupplierForm, PurchaseForm ,StockMovementForm
 from .models import Category, Product, Supplier, Purchase , StockMovement
@@ -282,3 +284,41 @@ def reports(request):
         'products': Product.objects.select_related('category').all(),
     }
     return render(request, 'inventory/reports.html', context)
+
+def reports_pdf(request):
+    response = HttpResponse(content_type='application/pdf')
+    response['Content-Disposition'] = 'attachment; filename="stock_report.pdf"'
+    p = canvas.Canvas(response)
+    y = 800
+    p.setFont('Helvetica-Bold', 16)
+    p.drawString(50, y, 'Stock Report')
+    y -= 30
+    p.setFont('Helvetica', 12)
+    for product in Product.objects.select_related('category').all():
+        p.drawString(50, y, f"{product.name} | {product.category} | Stock: {product.stock_quantity}")
+        y -= 20
+        if y < 50:
+            p.showPage()
+            y = 800
+    p.showPage()
+    p.save()
+    return response
+
+def reports_pdf(request):
+    response = HttpResponse(content_type='application/pdf')
+    response['Content-Disposition'] = 'attachment; filename="stock_report.pdf"'
+    p = canvas.Canvas(response)
+    y = 800
+    p.setFont('Helvetica-Bold', 16)
+    p.drawString(50, y, 'Stock Report')
+    y -= 30
+    p.setFont('Helvetica', 12)
+    for product in Product.objects.select_related('category').all():
+        p.drawString(50, y, f"{product.name} | {product.category} | Stock: {product.stock_quantity}")
+        y -= 20
+        if y < 50:
+            p.showPage()
+            y = 800
+    p.showPage()
+    p.save()
+    return response
