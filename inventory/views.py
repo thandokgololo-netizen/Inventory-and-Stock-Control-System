@@ -258,4 +258,17 @@ def stock_movement_create(request):
                 return redirect('stock_movement_list')
     else:
         form = StockMovementForm()
-    return render(request, 'inventory/stock_movement_form.html', {'form': form, 'title': 'Record Stock Movement'})
+        return render(request, 'inventory/stock_movement_form.html', {'form': form, 'title': 'Record Stock Movement'})
+
+def dashboard(request):
+    low_stock_products = Product.objects.filter(stock_quantity__lte=5)    
+    context = {
+        'total_products': Product.objects.count(),
+        'total_categories': Category.objects.count(),
+        'total_suppliers': Supplier.objects.count(),
+        'low_stock_count': low_stock_products.count(),
+        'low_stock_products': low_stock_products,
+        'recent_movements': StockMovement.objects.select_related('product')[:5],
+    }
+    return render(request, 'inventory/dashboard.html', context) 
+    

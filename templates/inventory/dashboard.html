@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<p>Welcome, {{ request.user.username }}</p>
+<p>Total Products: {{ total_products }}</p>
+<p>Total Categories: {{ total_categories }}</p>
+<p>Total Suppliers: {{ total_suppliers }}</p>
+<p>Low Stock Items: {{ low_stock_count }}</p>
+
+<h2>Low Stock Products</h2>
+{% if low_stock_products %}
+<ul>
+{% for product in low_stock_products %}
+<li>{{ product.name }} - {{ product.stock_quantity }} left</li>
+{% endfor %}
+</ul>
+{% else %}<p>No low stock products.</p>{% endif %}
+
+<h2>Recent Stock Movements</h2>
+{% if recent_movements %}
+<ul>
+{% for movement in recent_movements %}
+<li>{{ movement.product.name }} - {{ movement.get_movement_type_display }} {{ movement.quantity }} ({{ movement.reason }})</li>
+{% endfor %}
+</ul>
+{% else %}<p>No stock movements yet.</p>{% endif %}
+{% endblock %}
