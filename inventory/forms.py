@@ -39,7 +39,7 @@ class PurchaseForm(forms.ModelForm):
         widgets = {'purchase_date': forms.DateInput(attrs={'type': 'date'})}  
 
 
-  class StockMovementForm(forms.ModelForm):
+class StockMovementForm(forms.ModelForm):
     class Meta:
         model = StockMovement
         fields = ['product', 'movement_type', 'quantity', 'reason']        
