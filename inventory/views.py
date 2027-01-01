@@ -4,8 +4,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Q
 from django.utils import timezone
 
-from .forms import CategoryForm, ProductForm, SupplierForm, PurchaseForm
-from .models import Category, Product, Supplier, Purchase
+from .forms import CategoryForm, ProductForm, SupplierForm, PurchaseForm ,StockMovementForm
+from .models import Category, Product, Supplier, Purchase , StockMovement
 
 @login_required
 def category_list(request):
@@ -231,3 +231,31 @@ def purchase_receive(request, pk):
         messages.success(request, f'Received {purchase.quantity} x {product.name} into stock.')
         return redirect('purchase_list')
     return render(request, 'inventory/purchase_receive.html', {'purchase': purchase})
+
+
+@login_required
+def stock_movement_list(request):
+    movements = StockMovement.objects.select_related('product').all()
+    return render(request, 'inventory/stock_movement_list.html', {'movements': movements})
+
+@login_required
+def stock_movement_create(request):
+    if request.method == 'POST':
+        form = StockMovementForm(request.POST)
+        if form.is_valid():
+            movement = form.save(commit=False)
+            product = movement.product
+            if movement.movement_type == StockMovement.OUT and movement.quantity > product.stock_quantity:
+                form.add_error('quantity', f'Only {product.stock_quantity} in stock.')
+            else:
+                if movement.movement_type == StockMovement.IN:
+                    product.stock_quantity += movement.quantity
+                else:
+                    product.stock_quantity -= movement.quantity
+                product.save()
+                movement.save()
+                messages.success(request, 'Stock movement recorded.')
+                return redirect('stock_movement_list')
+    else:
+        form = StockMovementForm()
+    return render(request, 'inventory/stock_movement_form.html', {'form': form, 'title': 'Record Stock Movement'})

@@ -20,4 +20,6 @@ urlpatterns = [
     path('purchases/<int:pk>/edit/', views.purchase_update, name='purchase_update'),
     path('purchases/<int:pk>/delete/', views.purchase_delete, name='purchase_delete'),
     path('purchases/<int:pk>/receive/', views.purchase_receive, name='purchase_receive'),
+    path('stock/', views.stock_movement_list, name='stock_movement_list'),
+    path('stock/add/', views.stock_movement_create, name='stock_movement_create'),
 ]

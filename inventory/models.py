@@ -71,4 +71,21 @@ class Purchase(models.Model):
         return self.quantity * self.unit_cost
 
     def __str__(self):
-        return f"{self.product.name} x {self.quantity} from {self.supplier.name}"      
+        return f"{self.product.name} x {self.quantity} from {self.supplier.name}" 
+
+class StockMovement(models.Model):
+    IN = 'IN'
+    OUT = 'OUT'
+    MOVEMENT_TYPES = [(IN, 'Stock In'), (OUT, 'Stock Out')]
+
+    product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name='stock_movements')
+    movement_type = models.CharField(max_length=3, choices=MOVEMENT_TYPES)
+    quantity = models.PositiveIntegerField()
+    reason = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.get_movement_type_display()} {self.quantity} x {self.product.name}"    

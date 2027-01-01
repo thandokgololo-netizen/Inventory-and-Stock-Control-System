@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Category, Product, Supplier , Purchase
+from .models import Category, Product, Supplier , Purchase , StockMovement
 
 class CategoryForm(forms.ModelForm):
     class Meta:
@@ -36,4 +36,10 @@ class PurchaseForm(forms.ModelForm):
     class Meta:
         model = Purchase
         fields = ['supplier', 'product', 'quantity', 'unit_cost', 'purchase_date', 'notes']
-        widgets = {'purchase_date': forms.DateInput(attrs={'type': 'date'})}    
+        widgets = {'purchase_date': forms.DateInput(attrs={'type': 'date'})}  
+
+
+  class StockMovementForm(forms.ModelForm):
+    class Meta:
+        model = StockMovement
+        fields = ['product', 'movement_type', 'quantity', 'reason']        
